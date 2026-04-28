@@ -8,11 +8,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
+<body data-theme="dark">
 
 <!-- ═══════════════════════════════════════════════════
      LAYOUT PRINCIPAL: painel esquerdo (tutor) + direito (PDF)
 ═══════════════════════════════════════════════════ -->
+<div id="app-topbar">
+  <button id="theme-toggle" class="pdf-btn" type="button" onclick="App.toggleTheme()" aria-label="Alternar tema claro ou escuro">☀️ Tema claro</button>
+</div>
+
 <div id="layout">
 
   <!-- ── PAINEL ESQUERDO: TUTOR ── -->
@@ -60,15 +64,15 @@
 
   </div><!-- /tutor-panel -->
 
+  <div id="panel-resizer" title="Arraste para aumentar ou diminuir as janelas"></div>
+
   <!-- ── PAINEL DIREITO: PDF VIEWER ── -->
   <div id="pdf-panel">
     <div id="pdf-toolbar">
       <span class="mono label-sm" style="color:#6a5f50">LIVRO</span>
 
       <div id="pdf-controls">
-        <button class="pdf-btn" onclick="pdfPrevPage()">‹ Anterior</button>
-        <span id="pdf-page-info" class="mono label-sm" style="color:#8a7860">p. — / —</span>
-        <button class="pdf-btn" onclick="pdfNextPage()">Próxima ›</button>
+        <span id="pdf-page-info" class="mono label-sm" style="color:#8a7860">PDF sem arquivo</span>
       </div>
 
       <div style="display:flex;gap:8px;align-items:center">
@@ -93,7 +97,7 @@
           O arquivo nunca sai do seu navegador.
         </p>
       </div>
-      <canvas id="pdf-canvas" style="display:none"></canvas>
+      <div id="pdf-pages" style="display:none"></div>
     </div>
 
     <!-- Barra de navegação rápida por página -->

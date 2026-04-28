@@ -3,6 +3,60 @@
 ═══════════════════════════════════════════════════════ */
 
 const App = {
+
+  theme: localStorage.getItem('af-theme') || 'dark',
+
+  applyTheme() {
+    document.body.dataset.theme = this.theme;
+    const btn = document.getElementById('theme-toggle');
+    if (btn) {
+      btn.textContent = this.theme === 'dark' ? '☀️ Tema claro' : '🌙 Tema escuro';
+    }
+  },
+
+  toggleTheme() {
+    this.theme = this.theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('af-theme', this.theme);
+    this.applyTheme();
+  },
+
+  initResizablePanels() {
+    const resizer = document.getElementById('panel-resizer');
+    const tutor = document.getElementById('tutor-panel');
+    if (!resizer || !tutor) return;
+
+    const savedWidth = localStorage.getItem('af-tutor-panel-width');
+    if (savedWidth) {
+      document.documentElement.style.setProperty('--panel-tutor', savedWidth + 'px');
+    }
+
+    let dragging = false;
+
+    const resize = (clientX) => {
+      const min = 300;
+      const max = Math.round(window.innerWidth * 0.72);
+      const width = Math.min(max, Math.max(min, clientX));
+      document.documentElement.style.setProperty('--panel-tutor', width + 'px');
+      localStorage.setItem('af-tutor-panel-width', String(width));
+    };
+
+    resizer.addEventListener('mousedown', (e) => {
+      dragging = true;
+      document.body.classList.add('resizing');
+      e.preventDefault();
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!dragging) return;
+      resize(e.clientX);
+    });
+
+    window.addEventListener('mouseup', () => {
+      dragging = false;
+      document.body.classList.remove('resizing');
+    });
+  },
+
   activeDay: null,
   activeTab: 'resumo',
   progress:  JSON.parse(localStorage.getItem('af-progress') || '{}'),
@@ -285,5 +339,7 @@ function goHome() { App.goHome(); }
 
 /* ── Boot ── */
 document.addEventListener('DOMContentLoaded', () => {
+  App.applyTheme();
+  App.initResizablePanels();
   App.goHome();
 });

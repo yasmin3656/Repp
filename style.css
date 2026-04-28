@@ -514,3 +514,146 @@ html, body {
   #pdf-panel { height: 70vh; }
   body { overflow: auto; }
 }
+
+
+/* ─────────────────────────────────────────────────────────
+   TEMA CLARO / ESCURO + PAINÉIS REDIMENSIONÁVEIS
+───────────────────────────────────────────────────────── */
+body[data-theme="light"] {
+  --bg:        #f7f2ea;
+  --bg1:       #fffaf2;
+  --bg2:       #efe5d8;
+  --border:    #dfd1bf;
+  --border2:   #c9b8a3;
+  --text:      #1f1a16;
+  --text2:     #3a3128;
+  --text3:     #6a5c4e;
+  --text4:     #8a7860;
+  --amber-bg:  #fff4dc;
+  --amber-bd:  #e2bc74;
+  --green-bg:  #eaf6ea;
+  --green-bd:  #b9d9b2;
+}
+
+body[data-theme="light"] .home-header h1,
+body[data-theme="light"] .day-card-title,
+body[data-theme="light"] .day-title {
+  color: #231a13;
+}
+
+body[data-theme="light"] .q-text,
+body[data-theme="light"] .exam-q {
+  color: #342920;
+}
+
+body[data-theme="light"] #pdf-canvas-wrap {
+  background: #eee5da;
+}
+
+body[data-theme="light"] .pdf-page-canvas {
+  box-shadow: 0 4px 24px rgba(50, 35, 20, 0.18);
+}
+
+#app-topbar {
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 6px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+#layout {
+  height: calc(100vh - 42px);
+}
+
+#tutor-panel {
+  width: var(--panel-tutor);
+  min-width: 300px;
+  max-width: 72vw;
+}
+
+#panel-resizer {
+  width: 7px;
+  flex: 0 0 7px;
+  cursor: col-resize;
+  background: var(--border);
+  border-left: 1px solid var(--border2);
+  border-right: 1px solid var(--border2);
+}
+
+#panel-resizer:hover,
+body.resizing #panel-resizer {
+  background: var(--amber);
+}
+
+body.resizing {
+  cursor: col-resize;
+  user-select: none;
+}
+
+#pdf-pages {
+  width: 100%;
+  align-items: center;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.pdf-page-shell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  width: max-content;
+  max-width: 100%;
+}
+
+.pdf-page-label {
+  color: var(--text3);
+  align-self: flex-start;
+}
+
+.pdf-page-canvas {
+  display: block;
+  max-width: none;
+  box-shadow: 0 4px 32px rgba(0,0,0,0.6);
+  border-radius: 2px;
+  background: white;
+}
+
+.pdf-loading {
+  color: var(--text3);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 28px;
+}
+
+/* O canvas antigo não é mais usado, mas mantemos oculto caso exista em algum cache. */
+#pdf-canvas {
+  display: none !important;
+}
+
+@media (max-width: 760px) {
+  #app-topbar {
+    justify-content: center;
+  }
+
+  #layout {
+    height: auto;
+  }
+
+  #panel-resizer {
+    display: none;
+  }
+
+  #tutor-panel {
+    min-width: 100%;
+    max-width: 100%;
+  }
+
+  #pdf-pages {
+    align-items: flex-start;
+  }
+}
