@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tutor de Análise Funcional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════
+     LAYOUT PRINCIPAL: painel esquerdo (tutor) + direito (PDF)
+═══════════════════════════════════════════════════ -->
+<div id="layout">
+
+  <!-- ── PAINEL ESQUERDO: TUTOR ── -->
+  <div id="tutor-panel">
+
+    <!-- HOME VIEW -->
+    <div id="view-home" class="view active">
+      <div class="home-header">
+        <div class="mono label-sm" style="color:#6a5f50;letter-spacing:.15em">Análise Funcional · Pós-Graduação</div>
+        <h1>Tutor Interativo</h1>
+        <p class="subtitle">Botelho, Pellegrino &amp; Teixeira · pp. 33–130</p>
+        <div id="progress-dots"></div>
+        <div class="mono label-sm" id="progress-label" style="color:#4a4038;margin-top:6px">0/3 concluídos</div>
+      </div>
+      <div id="day-list"></div>
+    </div>
+
+    <!-- DAY VIEW -->
+    <div id="view-day" class="view">
+      <div class="day-topbar">
+        <button class="btn-back" onclick="goHome()">← voltar</button>
+        <div id="day-header-info"></div>
+      </div>
+      <div class="tab-bar" id="tab-bar"></div>
+      <div id="tab-content"></div>
+    </div>
+
+    <!-- EXAM VIEW -->
+    <div id="view-exam" class="view">
+      <div class="day-topbar">
+        <button class="btn-back" onclick="goHome()">← voltar</button>
+        <div style="border-left:2px solid #b45309;padding-left:12px">
+          <div class="mono label-sm" style="color:#b45309;letter-spacing:.1em">AVALIAÇÃO FINAL</div>
+          <div class="day-title">5 Questões Dissertativas</div>
+        </div>
+      </div>
+      <div class="notice warning">
+        Resolva cada questão por escrito antes de expandir. Argumentação rigorosa, como em provas de pós-graduação.
+      </div>
+      <div id="exam-list"></div>
+      <div class="exam-footer">
+        Análise Funcional requer prática constante — revise os teoremas centrais regularmente.
+      </div>
+    </div>
+
+  </div><!-- /tutor-panel -->
+
+  <!-- ── PAINEL DIREITO: PDF VIEWER ── -->
+  <div id="pdf-panel">
+    <div id="pdf-toolbar">
+      <span class="mono label-sm" style="color:#6a5f50">LIVRO</span>
+
+      <div id="pdf-controls">
+        <button class="pdf-btn" onclick="pdfPrevPage()">‹ Anterior</button>
+        <span id="pdf-page-info" class="mono label-sm" style="color:#8a7860">p. — / —</span>
+        <button class="pdf-btn" onclick="pdfNextPage()">Próxima ›</button>
+      </div>
+
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="pdf-btn" onclick="pdfZoom(-0.15)">−</button>
+        <span id="pdf-zoom-info" class="mono label-sm" style="color:#8a7860">100%</span>
+        <button class="pdf-btn" onclick="pdfZoom(+0.15)">+</button>
+      </div>
+
+      <!-- Upload local -->
+      <label class="pdf-btn upload-label" title="Carregar PDF do seu computador">
+        📂 Carregar PDF
+        <input type="file" id="pdf-file-input" accept="application/pdf" onchange="loadLocalPDF(event)" style="display:none" />
+      </label>
+    </div>
+
+    <div id="pdf-canvas-wrap">
+      <div id="pdf-placeholder">
+        <div class="mono label-sm" style="color:#4a4038;margin-bottom:12px;letter-spacing:.1em">VISUALIZADOR DE PDF</div>
+        <p style="color:#5a5040;font-size:16px;line-height:1.7;font-style:italic">
+          Clique em <strong style="color:#8a7860">📂 Carregar PDF</strong> para abrir o livro<br/>
+          diretamente do seu computador.<br/><br/>
+          O arquivo nunca sai do seu navegador.
+        </p>
+      </div>
+      <canvas id="pdf-canvas" style="display:none"></canvas>
+    </div>
+
+    <!-- Barra de navegação rápida por página -->
+    <div id="pdf-goto-bar">
+      <span class="mono label-sm" style="color:#6a5f50">IR PARA PÁGINA</span>
+      <input type="number" id="pdf-goto-input" class="pdf-goto-input" min="1" placeholder="nº" />
+      <button class="pdf-btn" onclick="pdfGotoPage()">Ir</button>
+    </div>
+  </div><!-- /pdf-panel -->
+
+</div><!-- /layout -->
+
+<!-- PDF.js via CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/pdf-viewer.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
